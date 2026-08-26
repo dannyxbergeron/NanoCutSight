@@ -1,4 +1,4 @@
-# nanopore_crispr_validation
+# NanoCutSight
 
 A Snakemake pipeline for validating CRISPR editing with Oxford Nanopore long reads, developed for the **RNomics platform** at the **Université de Sherbrooke**.
 
@@ -89,7 +89,7 @@ workflow/data/expected_seq/{name}.fa
 ACGTACGT...
 ```
 
-Both `workflow/data/` and `workflow/results/` are gitignored; only the reference `.fa` files checked into `workflow/data/expected_seq/` are version-controlled.
+Both `workflow/data/` and `workflow/results/` are gitignored; nothing there is version-controlled, including the reference `.fa` files in `workflow/data/expected_seq/`. A fresh clone therefore contains no sequencing data and no reference sequences; both must be added manually.
 
 ---
 
@@ -118,7 +118,7 @@ Columns: `barcode | name | exp_length | CRISPR_pos | exp_seq | project`
 | barcode92 | HCT116_KoTRIM28 | 824 | 176 | data/expected_seq/trim28.fa | Boisvert |
 
 - `name` and `barcode` flow through the pipeline as Snakemake wildcards.
-- `CRISPR_pos` is the 1-based cut-site coordinate on the reference.
+- `CRISPR_pos` is the 1-based cut-site coordinate on the reference. For SpCas9, the blunt cut occurs between the 3rd and 4th nucleotide upstream of the NGG PAM.
 - `exp_seq` is the path (relative to `workflow/`) to the sample's reference FASTA.
 - `project` groups samples into result folders; reports are written under `results/Reports/{project}/`.
 
@@ -148,9 +148,6 @@ snakemake --profile ../profile_local/
 
 # Dry run (list jobs without executing)
 snakemake --profile ../profile_local/ -n
-
-# Render the DAG to an SVG
-snakemake --rulegraph | dot -Tsvg > dag.svg
 ```
 
 The bundled profile (`profile_local/config.yaml`) sets `use-conda: True`, `conda-frontend: mamba`, and **`cores: 1`**. On a workstation, raise the core count by editing `profile_local/config.yaml`. Note that the **first run is slow**: mamba builds all three conda environments and restrander is cloned and compiled from source.

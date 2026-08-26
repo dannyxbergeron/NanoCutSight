@@ -65,7 +65,7 @@ def main():
     quality_graph = get_content(quality_file)
     coverage_graph = get_content(coverage_file)
 
-    seq = read_fasta(seq_file)
+    seq = read_fasta(seq_file).upper()
 
     if wt_file:
         wt_data_string = create_wtData(wt_file)

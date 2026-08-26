@@ -12,3 +12,4 @@ min_quality: 13
 coverage_threshold: 100 # At least 100X coverage to call a mutation
 CRISPR_pos_offset: 10 # Offset from the CRISPR position to call a mutation
 percent_threshold: 1 # At least 1% of the reads must have the mutation to call it
+base_identity_threshold: 95 # Minimum % identity per base to filter SNP sequencing errors
