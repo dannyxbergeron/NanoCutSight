@@ -1,0 +1,8 @@
+# Snakemake general parameters
+
+use-conda: True
+conda-prefix: ~/.snakemake/conda
+conda-frontend: mamba
+cores: 1
+rerun-triggers: mtime
+latency-wait: 0

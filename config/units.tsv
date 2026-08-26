@@ -1,0 +1,8 @@
+barcode	name	exp_length	CRISPR_pos	exp_seq	project
+barcode30	FAM21_WT	614	419	data/expected_seq/FAM21.fa	FAM21
+barcode31	FAM21_KO	614	419	data/expected_seq/FAM21.fa	FAM21
+barcode32	CCDC22_WT	1248	767	data/expected_seq/CCDC22.fa	CCDC22
+barcode33	CCDC22_KO	1248	767	data/expected_seq/CCDC22.fa	CCDC22
+barcode34	RAB14_WT	677	437	data/expected_seq/RAB14.fa	RAB14
+barcode35	RAB14_KO-4	677	437	data/expected_seq/RAB14.fa	RAB14
+barcode36	RAB14_KO-7	677	437	data/expected_seq/RAB14.fa	RAB14

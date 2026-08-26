@@ -1,0 +1,1063 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CRISPR Validation Report</title>
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+    <link rel="stylesheet" type="text/css" href="https://cdn.datatables.net/1.10.21/css/jquery.dataTables.min.css">
+    <link rel="stylesheet" type="text/css" href="https://cdn.datatables.net/select/1.3.3/css/select.dataTables.min.css">
+    <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f8f9fa;
+      color: #333;
+    }
+
+    header {
+      background-color: #343a40;
+      color: white;
+    }
+
+    header h1 {
+      margin: 0;
+    }
+
+    #logo_top {
+      width: 300px;
+      height: 50px;
+      float: right;
+    }
+    header svg {
+      width: 300px;
+      margin-bottom: 10px;
+    }
+
+    main {
+      padding: 20px;
+    }
+
+    #sample-name-to-add {
+      font-weight: bold;
+      padding-bottom: 15px;
+      text-align: center;
+    }
+
+    .container-custom {
+      padding: 20px;
+      background-color: #fff;
+      border-radius: 8px;
+      box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+      max-width: 1400px;
+      margin: 0 auto;
+    }
+
+    footer {
+      background-color: #343a40;
+      color: #fff;
+    }
+
+    .svg_reads {
+      width: 650px;
+      height: auto;;
+    }
+
+    .btn-fixed-width {
+      width: 125px;
+    }
+
+    .btn:focus, .btn:active {
+      outline: none;
+      box-shadow: none;
+    }
+
+    /* Enhanced graph containers */
+    .graph-container {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      width: 100%;
+      min-height: 300px;
+    }
+
+    .graph-wrapper {
+      width: 100%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-grow: 1;
+    }
+
+    #quality-graph, #length-graph, #coverage-graph {
+      width: 100%;
+      height: 100%;
+      min-width: 300px;
+    }
+
+    #quality-graph svg, #length-graph svg, #coverage-graph svg {
+      width: 100%;
+      height: auto;
+    }
+
+    /* Coverage Graph */
+    .bar {
+      fill: steelblue;
+    }
+    .axis-label {
+      font-size: 12px;
+      font-family: Arial, sans-serif;
+    }
+    .title {
+      font-size: 16px;
+      font-family: Arial, sans-serif;
+      text-anchor: middle;
+    }
+
+    .grid line {
+      stroke: white;
+      stroke-opacity: 0.7;
+      shape-rendering: crispEdges;
+    }
+
+    .grid path {
+      stroke-width: 0;
+    }
+
+    .tick line, .tick path {
+      stroke: white;
+    }
+
+    .domain {
+      stroke: white;
+    }
+
+    #alignment-graph-outer {
+      width: 100%;
+      overflow-x: auto;
+    }
+    #alignment-graph {
+      width: 100%;
+      white-space: nowrap;
+    }
+    #alignment-graph svg {
+      overflow-x: visible;
+    }
+
+    /* Responsive adjustments */
+    @media (max-width: 768px) {
+      #quality-graph, #length-graph, #coverage-graph {
+        min-height: 250px;
+      }
+    }
+    </style>
+
+    <link rel="stylesheet" href="https://cdn.datatables.net/1.10.21/css/jquery.dataTables.min.css">
+  </head>
+  <body>
+    <header class="align-items-center p-3">
+      <div id="logo_top">
+        <?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!-- Created with Inkscape (http://www.inkscape.org/) -->
+
+<svg
+   width="124.12874mm"
+   height="16.15778mm"
+   viewBox="0 0 124.12875 16.15778"
+   version="1.1"
+   id="svg1"
+   xmlns:xlink="http://www.w3.org/1999/xlink"
+   xmlns="http://www.w3.org/2000/svg"
+   xmlns:svg="http://www.w3.org/2000/svg">
+  <defs
+     id="defs1">
+    <filter
+       style="color-interpolation-filters:sRGB"
+       id="filter4"
+       x="-0.0054630818"
+       y="-0.033046237"
+       width="1.0109262"
+       height="1.0660925">
+      <feGaussianBlur
+         stdDeviation="0.11613626"
+         id="feGaussianBlur4" />
+    </filter>
+    <filter
+       style="color-interpolation-filters:sRGB"
+       id="filter3"
+       x="-0.0049680649"
+       y="-0.033046237"
+       width="1.0099361"
+       height="1.0660925">
+      <feGaussianBlur
+         stdDeviation="0.11613626"
+         id="feGaussianBlur3" />
+    </filter>
+    <clipPath
+       clipPathUnits="userSpaceOnUse"
+       id="clipPath64">
+      <rect
+         style="opacity:1;fill:#aa8800;fill-opacity:0.65987;stroke:none;stroke-width:0.349999;stroke-dasharray:none;stroke-opacity:1"
+         id="rect65"
+         width="21.821653"
+         height="16.417196"
+         x="131.46068"
+         y="134.09187" />
+    </clipPath>
+    <filter
+       style="color-interpolation-filters:sRGB"
+       id="filter80"
+       x="-0.0014187646"
+       y="-0.0015259538"
+       width="1.0028375"
+       height="1.0030519">
+      <feGaussianBlur
+         stdDeviation="0.073131395"
+         id="feGaussianBlur80" />
+    </filter>
+    <linearGradient
+       xlink:href="#linearGradient7-4"
+       id="linearGradient12"
+       gradientUnits="userSpaceOnUse"
+       gradientTransform="translate(51.233206,82.144306)"
+       x1="88.892174"
+       y1="51.981865"
+       x2="88.892174"
+       y2="65.063278" />
+    <linearGradient
+       id="linearGradient7-4">
+      <stop
+         style="stop-color:#f9f9f9;stop-opacity:1"
+         offset="0"
+         id="stop7-7" />
+      <stop
+         style="stop-color:#999999;stop-opacity:1"
+         offset="1"
+         id="stop8-4" />
+    </linearGradient>
+    <clipPath
+       clipPathUnits="userSpaceOnUse"
+       id="clipPath1">
+      <rect
+         style="opacity:1;fill:#aa8800;fill-opacity:0.65987;stroke:none;stroke-width:0.349999;stroke-dasharray:none;stroke-opacity:1"
+         id="rect1"
+         width="21.821653"
+         height="16.417196"
+         x="131.46068"
+         y="134.09187" />
+    </clipPath>
+    <filter
+       style="color-interpolation-filters:sRGB"
+       id="filter88"
+       x="-0.062034053"
+       y="-0.038643095"
+       width="1.1240681"
+       height="1.0772862">
+      <feGaussianBlur
+         stdDeviation="0.067735595"
+         id="feGaussianBlur88" />
+    </filter>
+    <linearGradient
+       xlink:href="#linearGradient7-4"
+       id="linearGradient13"
+       gradientUnits="userSpaceOnUse"
+       gradientTransform="matrix(0.88279642,0,0,0.88279642,-26.296251,-57.31114)"
+       x1="53.136261"
+       y1="68.319412"
+       x2="53.136261"
+       y2="75.320702" />
+    <linearGradient
+       xlink:href="#linearGradient7-4"
+       id="linearGradient15"
+       gradientUnits="userSpaceOnUse"
+       gradientTransform="matrix(0.88279642,0,0,0.88279642,33.704429,-57.28412)"
+       x1="52.974476"
+       y1="75.155571"
+       x2="52.974476"
+       y2="68.160789" />
+  </defs>
+  <g
+     id="g4"
+     transform="translate(1.9280593,2.1002421)">
+    <g
+       id="g2"
+       transform="translate(7.5842532)">
+      <path
+         id="path2"
+         style="opacity:0.7;mix-blend-mode:normal;fill:#1a1a1a;stroke-width:1.20701;filter:url(#filter80)"
+         d="m 132.73398,134.09976 c -0.70829,0 -1.27847,0.57019 -1.27847,1.27848 v 0.79788 c 0.34224,0.0224 0.64473,0.19241 0.88676,0.41961 0.32933,0.30913 0.57431,0.72319 0.7581,1.06867 0.41085,0.77231 0.75599,1.67594 1.07435,2.53111 0.15194,0.40814 0.30185,0.82177 0.46716,1.22267 0.33098,-0.0179 0.60035,-0.19109 0.86248,-0.47542 0.29068,-0.3153 0.55424,-0.76321 0.8201,-1.22267 0.26585,-0.45947 0.53447,-0.92872 0.86351,-1.29656 0.32903,-0.36784 0.7347,-0.63923 1.24024,-0.63872 0.49108,5e-4 0.8861,0.26005 1.20509,0.6134 0.31899,0.35335 0.57874,0.80543 0.83561,1.24798 0.0295,0.0508 0.0589,0.10053 0.0884,0.1509 0.18684,-0.56093 0.36517,-1.08095 0.55655,-1.4335 0.31103,-0.57296 0.52641,-0.98995 0.77722,-1.31879 0.25081,-0.32885 0.54354,-0.56378 0.96324,-0.74 0.23771,-0.0998 0.50144,-0.15665 0.76895,-0.16795 0.0892,-0.004 0.1791,-0.003 0.2682,0.004 0.35627,0.026 0.70405,0.13509 0.99374,0.3297 0.46801,0.31439 0.81352,0.72647 1.08882,1.19166 0.45725,0.0156 0.89729,0.25334 1.30586,0.58342 0.42109,0.34018 0.81349,0.78319 1.15239,1.22473 0.39193,0.51062 0.6988,0.99871 0.90014,1.33791 l -2e-5,0.70744 -0.0661,-0.11785 c 0,0 -0.45639,-0.859 -1.11311,-1.71463 -0.32836,-0.42782 -0.70604,-0.85334 -1.09348,-1.16634 -0.29828,-0.24096 -0.59938,-0.41031 -0.8816,-0.47645 0.19352,0.39465 0.35011,0.81626 0.49248,1.24488 0.36616,1.10234 0.65409,2.25566 1.24385,3.1347 0.56352,0.83992 0.72325,1.19067 1.41748,1.78903 v 0.45424 c -0.91468,-0.74296 -1.09956,-1.14044 -1.70842,-2.04794 -0.63832,-0.95145 -0.92509,-2.13485 -1.28519,-3.21892 -0.16298,-0.49067 -0.342,-0.9561 -0.56637,-1.37511 -0.29886,0.0451 -0.54317,0.22105 -0.77877,0.49351 -0.27602,0.31921 -0.52154,0.76508 -0.76946,1.22111 -0.24792,0.45603 -0.49793,0.92115 -0.8108,1.28674 -0.31288,0.3656 -0.7072,0.63686 -1.20303,0.64286 -0.49111,0.006 -0.8878,-0.24927 -1.20716,-0.59996 -0.12505,-0.13732 -0.23924,-0.29279 -0.34934,-0.45424 -0.0128,0.0372 -0.0226,0.068 -0.0357,0.10542 -0.31106,0.89358 -0.6883,1.84389 -1.2361,2.54868 -0.41436,0.53311 -0.95079,1.2004 -1.71101,1.2914 -0.76463,0.0915 -1.48894,-0.39227 -2.00608,-0.87127 -0.57605,-0.53356 -0.95578,-1.21569 -1.26349,-1.9296 -0.34629,-0.05 -0.66596,-0.24304 -0.95653,-0.50074 -0.32256,-0.28608 -0.61636,-0.65599 -0.87746,-1.03508 -0.2611,-0.37909 -0.4874,-0.76681 -0.67335,-1.08779 -0.18596,-0.32099 -0.33984,-0.58368 -0.40824,-0.66818 -0.0109,-0.0135 -0.0194,-0.0219 -0.03,-0.0346 v 7.48482 c 0,0.70828 0.57018,1.27847 1.27847,1.27847 h 15.32 c 0.70829,0 1.27803,-0.57019 1.27803,-1.27847 l 4.4e-4,-10.53631 c 0,-0.70829 -0.57018,-1.27848 -1.27847,-1.27848 z m -1.27847,4.32997 v -0.5302 c -1.6e-4,-1.6e-4 -3.6e-4,-3.5e-4 -5.2e-4,-5.2e-4 v 0.5302 c 1.7e-4,2.1e-4 3.5e-4,3.2e-4 5.2e-4,5.2e-4 z m 0,-0.5302 c 0.0886,0.0936 0.18483,0.20096 0.30075,0.34417 0.11683,0.14431 0.25428,0.39384 0.43925,0.71313 0.18497,0.31928 0.4086,0.6984 0.66043,1.06402 0.25182,0.36562 0.53142,0.71703 0.8201,0.97307 0.18656,0.16545 0.37476,0.28862 0.55863,0.35915 -0.1365,-0.34669 -0.26241,-0.69555 -0.38861,-1.03457 -0.31774,-0.85351 -0.65869,-1.74681 -1.0542,-2.49028 -0.17684,-0.33243 -0.41021,-0.71612 -0.68781,-0.97669 -0.19992,-0.18765 -0.40871,-0.30991 -0.64854,-0.32814 z m 0,-1.37614 v -0.34727 h -5.2e-4 v 0.34727 z m 3.33158,5.22862 c 0.28621,0.63641 0.62837,1.22449 1.11569,1.67587 0.481,0.44553 1.14079,0.85144 1.72703,0.78134 0.57002,-0.0682 1.06857,-0.63338 1.47639,-1.15807 0.50113,-0.64473 0.87249,-1.56669 1.17978,-2.44946 0.0451,-0.12947 0.0815,-0.24182 0.12402,-0.36845 -0.0822,-0.13607 -0.1629,-0.27355 -0.24288,-0.41135 -0.25694,-0.44269 -0.51135,-0.87734 -0.79323,-1.18959 -0.28188,-0.31226 -0.57422,-0.49778 -0.94517,-0.49816 -0.38342,-3.9e-4 -0.68797,0.19462 -0.9803,0.52142 -0.29233,0.32681 -0.55448,0.78028 -0.82062,1.24023 -0.26614,0.45995 -0.53491,0.92707 -0.86506,1.28519 -0.2688,0.29156 -0.59248,0.51151 -0.97565,0.57103 z m 6.00842,-1.56117 c 0.15048,0.23967 0.30389,0.46208 0.46663,0.64079 0.28148,0.30909 0.57224,0.48921 0.9431,0.48421 0.37382,-0.005 0.66301,-0.1963 0.93948,-0.51935 0.27647,-0.32305 0.52352,-0.7706 0.77152,-1.2268 0.24801,-0.45619 0.49745,-0.92074 0.81081,-1.28312 0.23642,-0.2734 0.51996,-0.49177 0.85783,-0.58188 -0.23868,-0.37141 -0.52501,-0.69608 -0.89504,-0.94464 -0.45676,-0.30684 -1.18417,-0.3499 -1.70119,-0.13281 -0.37359,0.15686 -0.59577,0.33749 -0.81804,0.6289 -0.22224,0.29142 -0.43807,0.69805 -0.75034,1.27331 -0.19295,0.35545 -0.39751,0.98237 -0.62476,1.66139 z m 4.78937,-2.48615 c -159.949927,-140.7092224 -159.949927,-140.7092224 0,2e-5 z"
+         clip-path="url(#clipPath64)"
+         transform="matrix(0.89517932,0,0,0.88279642,-75.465531,-118.13898)" />
+      <path
+         id="path3"
+         style="fill:url(#linearGradient12);stroke-width:1.20701"
+         d="m 132.73398,134.09976 c -0.70829,0 -1.27847,0.57019 -1.27847,1.27848 v 0.79788 c 0.34224,0.0224 0.64473,0.19241 0.88676,0.41961 0.32933,0.30913 0.57431,0.72319 0.7581,1.06867 0.41085,0.77231 0.75599,1.67594 1.07435,2.53111 0.15194,0.40814 0.30185,0.82177 0.46716,1.22267 0.33098,-0.0179 0.60035,-0.19109 0.86248,-0.47542 0.29068,-0.3153 0.55424,-0.76321 0.8201,-1.22267 0.26585,-0.45947 0.53447,-0.92872 0.86351,-1.29656 0.32903,-0.36784 0.7347,-0.63923 1.24024,-0.63872 0.49108,5e-4 0.8861,0.26005 1.20509,0.6134 0.31899,0.35335 0.57874,0.80543 0.83561,1.24798 0.0295,0.0508 0.0589,0.10053 0.0884,0.1509 0.18684,-0.56093 0.36517,-1.08095 0.55655,-1.4335 0.31103,-0.57296 0.52641,-0.98995 0.77722,-1.31879 0.25081,-0.32885 0.54354,-0.56378 0.96324,-0.74 0.23771,-0.0998 0.50144,-0.15665 0.76895,-0.16795 0.0892,-0.004 0.1791,-0.003 0.2682,0.004 0.35627,0.026 0.70405,0.13509 0.99374,0.3297 0.46801,0.31439 0.81352,0.72647 1.08882,1.19166 0.45725,0.0156 0.89729,0.25334 1.30586,0.58342 0.42109,0.34018 0.81349,0.78319 1.15239,1.22473 0.39193,0.51062 0.6988,0.99871 0.90014,1.33791 l -2e-5,0.70744 -0.0661,-0.11785 c 0,0 -0.45639,-0.859 -1.11311,-1.71463 -0.32836,-0.42782 -0.70604,-0.85334 -1.09348,-1.16634 -0.29828,-0.24096 -0.59938,-0.41031 -0.8816,-0.47645 0.19352,0.39465 0.35011,0.81626 0.49248,1.24488 0.36616,1.10234 0.65409,2.25566 1.24385,3.1347 0.56352,0.83992 0.72325,1.19067 1.41748,1.78903 v 0.45424 c -0.91468,-0.74296 -1.09956,-1.14044 -1.70842,-2.04794 -0.63832,-0.95145 -0.92509,-2.13485 -1.28519,-3.21892 -0.16298,-0.49067 -0.342,-0.9561 -0.56637,-1.37511 -0.29886,0.0451 -0.54317,0.22105 -0.77877,0.49351 -0.27602,0.31921 -0.52154,0.76508 -0.76946,1.22111 -0.24792,0.45603 -0.49793,0.92115 -0.8108,1.28674 -0.31288,0.3656 -0.7072,0.63686 -1.20303,0.64286 -0.49111,0.006 -0.8878,-0.24927 -1.20716,-0.59996 -0.12505,-0.13732 -0.23924,-0.29279 -0.34934,-0.45424 -0.0128,0.0372 -0.0226,0.068 -0.0357,0.10542 -0.31106,0.89358 -0.6883,1.84389 -1.2361,2.54868 -0.41436,0.53311 -0.95079,1.2004 -1.71101,1.2914 -0.76463,0.0915 -1.48894,-0.39227 -2.00608,-0.87127 -0.57605,-0.53356 -0.95578,-1.21569 -1.26349,-1.9296 -0.34629,-0.05 -0.66596,-0.24304 -0.95653,-0.50074 -0.32256,-0.28608 -0.61636,-0.65599 -0.87746,-1.03508 -0.2611,-0.37909 -0.4874,-0.76681 -0.67335,-1.08779 -0.18596,-0.32099 -0.33984,-0.58368 -0.40824,-0.66818 -0.0109,-0.0135 -0.0194,-0.0219 -0.03,-0.0346 v 7.48482 c 0,0.70828 0.57018,1.27847 1.27847,1.27847 h 15.32 c 0.70829,0 1.27803,-0.57019 1.27803,-1.27847 l 4.4e-4,-10.53631 c 0,-0.70829 -0.57018,-1.27848 -1.27847,-1.27848 z m -1.27847,4.32997 v -0.5302 c -1.6e-4,-1.6e-4 -3.6e-4,-3.5e-4 -5.2e-4,-5.2e-4 v 0.5302 c 1.7e-4,2.1e-4 3.5e-4,3.2e-4 5.2e-4,5.2e-4 z m 0,-0.5302 c 0.0886,0.0936 0.18483,0.20096 0.30075,0.34417 0.11683,0.14431 0.25428,0.39384 0.43925,0.71313 0.18497,0.31928 0.4086,0.6984 0.66043,1.06402 0.25182,0.36562 0.53142,0.71703 0.8201,0.97307 0.18656,0.16545 0.37476,0.28862 0.55863,0.35915 -0.1365,-0.34669 -0.26241,-0.69555 -0.38861,-1.03457 -0.31774,-0.85351 -0.65869,-1.74681 -1.0542,-2.49028 -0.17684,-0.33243 -0.41021,-0.71612 -0.68781,-0.97669 -0.19992,-0.18765 -0.40871,-0.30991 -0.64854,-0.32814 z m 0,-1.37614 v -0.34727 h -5.2e-4 v 0.34727 z m 3.33158,5.22862 c 0.28621,0.63641 0.62837,1.22449 1.11569,1.67587 0.481,0.44553 1.14079,0.85144 1.72703,0.78134 0.57002,-0.0682 1.06857,-0.63338 1.47639,-1.15807 0.50113,-0.64473 0.87249,-1.56669 1.17978,-2.44946 0.0451,-0.12947 0.0815,-0.24182 0.12402,-0.36845 -0.0822,-0.13607 -0.1629,-0.27355 -0.24288,-0.41135 -0.25694,-0.44269 -0.51135,-0.87734 -0.79323,-1.18959 -0.28188,-0.31226 -0.57422,-0.49778 -0.94517,-0.49816 -0.38342,-3.9e-4 -0.68797,0.19462 -0.9803,0.52142 -0.29233,0.32681 -0.55448,0.78028 -0.82062,1.24023 -0.26614,0.45995 -0.53491,0.92707 -0.86506,1.28519 -0.2688,0.29156 -0.59248,0.51151 -0.97565,0.57103 z m 6.00842,-1.56117 c 0.15048,0.23967 0.30389,0.46208 0.46663,0.64079 0.28148,0.30909 0.57224,0.48921 0.9431,0.48421 0.37382,-0.005 0.66301,-0.1963 0.93948,-0.51935 0.27647,-0.32305 0.52352,-0.7706 0.77152,-1.2268 0.24801,-0.45619 0.49745,-0.92074 0.81081,-1.28312 0.23642,-0.2734 0.51996,-0.49177 0.85783,-0.58188 -0.23868,-0.37141 -0.52501,-0.69608 -0.89504,-0.94464 -0.45676,-0.30684 -1.18417,-0.3499 -1.70119,-0.13281 -0.37359,0.15686 -0.59577,0.33749 -0.81804,0.6289 -0.22224,0.29142 -0.43807,0.69805 -0.75034,1.27331 -0.19295,0.35545 -0.39751,0.98237 -0.62476,1.66139 z m 4.78937,-2.48615 c -159.949927,-140.7092224 -159.949927,-140.7092224 0,2e-5 z"
+         clip-path="url(#clipPath64)"
+         transform="matrix(0.88279642,0,0,0.88279642,-73.832431,-118.37583)" />
+      <text
+         xml:space="preserve"
+         style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:5.81058px;font-family:Ramaraja;-inkscape-font-specification:'Ramaraja, Normal';font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-variant-east-asian:normal;opacity:0.7;mix-blend-mode:normal;fill:#1a1a1a;stroke-width:0.886901;filter:url(#filter88)"
+         x="66.527588"
+         y="260.42169"
+         id="text4"
+         transform="matrix(0.7108415,0,0,0.7108415,2.620059,-174.07196)"><tspan
+           id="tspan4-2"
+           x="66.527588"
+           y="260.42169">U</tspan></text>
+      <text
+         xml:space="preserve"
+         style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:5.81058px;font-family:Ramaraja;-inkscape-font-specification:'Ramaraja, Normal';font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-variant-east-asian:normal;opacity:0.7;mix-blend-mode:normal;fill:#1a1a1a;stroke-width:0.886901;filter:url(#filter88)"
+         x="69.862305"
+         y="260.42169"
+         id="text5"
+         transform="matrix(0.7108415,0,0,0.7108415,2.660039,-174.07196)"><tspan
+           id="tspan5-0"
+           x="69.862305"
+           y="260.42169">d</tspan></text>
+      <text
+         xml:space="preserve"
+         style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:5.81058px;font-family:Ramaraja;-inkscape-font-specification:'Ramaraja, Normal';font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-variant-east-asian:normal;opacity:0.7;mix-blend-mode:normal;fill:#1a1a1a;stroke-width:0.886901;filter:url(#filter88)"
+         x="72.603943"
+         y="260.42169"
+         id="text6"
+         transform="matrix(0.7108415,0,0,0.7108415,2.620059,-174.07196)"><tspan
+           id="tspan6-6"
+           x="72.603943"
+           y="260.42169">S</tspan></text>
+      <text
+         xml:space="preserve"
+         style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:4.1304px;font-family:Ramaraja;-inkscape-font-specification:'Ramaraja, Normal';font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-variant-east-asian:normal;fill:#343a40;fill-opacity:1;stroke-width:0.630446"
+         x="49.781151"
+         y="10.930377"
+         id="text7"><tspan
+           id="tspan7-8"
+           x="49.781151"
+           y="10.930377"
+           style="fill:#343a40;fill-opacity:1;stroke-width:0.630446">U</tspan></text>
+      <text
+         xml:space="preserve"
+         style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:4.1304px;font-family:Ramaraja;-inkscape-font-specification:'Ramaraja, Normal';font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-variant-east-asian:normal;fill:#343a40;fill-opacity:1;stroke-width:0.630446"
+         x="52.191582"
+         y="10.930377"
+         id="text8"><tspan
+           id="tspan8-9"
+           x="52.191582"
+           y="10.930377"
+           style="fill:#343a40;fill-opacity:1;stroke-width:0.630446">d</tspan></text>
+      <text
+         xml:space="preserve"
+         style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:4.1304px;font-family:Ramaraja;-inkscape-font-specification:'Ramaraja, Normal';font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-variant-east-asian:normal;fill:#343a40;fill-opacity:1;stroke-width:0.630446"
+         x="54.100471"
+         y="10.930377"
+         id="text9"><tspan
+           id="tspan9-2"
+           x="54.100471"
+           y="10.930377"
+           style="fill:#343a40;fill-opacity:1;stroke-width:0.630446">S</tspan></text>
+    </g>
+    <g
+       id="g3">
+      <text
+         xml:space="preserve"
+         style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:11.4755px;font-family:Ramaraja;-inkscape-font-specification:'Ramaraja, Normal';font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-variant-east-asian:normal;opacity:0.8;fill:#000000;stroke-width:1.75157;filter:url(#filter4)"
+         x="39.837925"
+         y="53.221416"
+         id="text1"
+         transform="matrix(0.88279642,0,0,0.88279642,-35.219881,-37.79256)"><tspan
+           id="tspan1-4"
+           style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:11.4755px;font-family:Ramaraja;-inkscape-font-specification:'Ramaraja, Normal';font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-variant-east-asian:normal;fill:#000000;stroke-width:1.75157"
+           x="39.837925"
+           y="53.221416">RNOMICS</tspan></text>
+      <text
+         xml:space="preserve"
+         style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:10.1305px;font-family:Ramaraja;-inkscape-font-specification:'Ramaraja, Normal';font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-variant-east-asian:normal;fill:url(#linearGradient13);stroke-width:1.54628"
+         x="-0.27215677"
+         y="8.916461"
+         id="text11"><tspan
+           id="tspan11-6"
+           style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:10.1305px;font-family:Ramaraja;-inkscape-font-specification:'Ramaraja, Normal';font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-variant-east-asian:normal;fill:url(#linearGradient13);stroke-width:1.54628"
+           x="-0.27215677"
+           y="8.916461">RNOMICS</tspan></text>
+    </g>
+    <g
+       id="g1"
+       transform="translate(8.8256324)">
+      <text
+         xml:space="preserve"
+         style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:11.4755px;font-family:Ramaraja;-inkscape-font-specification:'Ramaraja, Normal';font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-variant-east-asian:normal;opacity:0.8;fill:#000000;stroke-width:1.75157;filter:url(#filter3)"
+         x="107.8669"
+         y="53.252018"
+         id="text2"
+         transform="matrix(0.88279642,0,0,0.88279642,-35.219881,-37.79256)"><tspan
+           id="tspan2-9"
+           style="fill:#000000"
+           x="107.8669"
+           y="53.252018">PLATFORM</tspan></text>
+      <text
+         xml:space="preserve"
+         style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:10.1305px;font-family:Ramaraja;-inkscape-font-specification:'Ramaraja, Normal';font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-variant-east-asian:normal;fill:url(#linearGradient15);stroke-width:1.54628"
+         x="59.728493"
+         y="8.9434996"
+         id="text12"><tspan
+           id="tspan12-6"
+           style="fill:url(#linearGradient15);stroke-width:1.54628"
+           x="59.728493"
+           y="8.9434996">PLATFORM</tspan></text>
+    </g>
+  </g>
+</svg>
+
+      </div>
+      <div id="title_report">
+        <h1>CRISPR Validation Report</h1>
+        <h5>Results generated using a custom processing pipeline from the RNomics platform, and using as input data from Oxford Nanopore Technologies.</h5>
+        <h5 id="date-to-add" style="color:gray;">Report generated on: <!-- Date --></h5>
+      </div>
+    </header>
+    <main class="container-fluid mt-4">
+      <div class="container-custom">
+        <section id="read-summary" class="mb-5">
+          <h1 id="sample-name-to-add"><!-- Sample_name --></h1>
+          <h2>Read Summary</h2>
+          <div class="row">
+            <div class="col-md-6">
+              <div class="graph-container">
+                <h3 style="text-align: center;">Quality of Reads</h3>
+                <div class="graph-wrapper">
+                  <div id="quality-graph">
+                    <!-- Quality graph -->
+                  </div>
+                </div>
+                <div class="btn-group" role="group" aria-label="Button cluster">
+                  <button class="btn btn-light mt-3 border" onclick="downloadGraph('quality-graph', 'svg')">Download SVG</button>
+                  <button class="btn btn-light mt-3 border" onclick="downloadGraph('quality-graph', 'png')">Download PNG</button>
+                </div>
+              </div>
+            </div>
+            <div class="col-md-6">
+              <div class="graph-container">
+                <h3 style="text-align: center;">Length of Reads</h3>
+                <div class="graph-wrapper">
+                  <div id="length-graph">
+                    <!-- Length graph -->
+                  </div>
+                </div>
+                <div class="btn-group" role="group" aria-label="Button cluster">
+                  <button class="btn btn-light mt-3 border" onclick="downloadGraph('length-graph', 'svg')">Download SVG</button>
+                  <button class="btn btn-light mt-3 border" onclick="downloadGraph('length-graph', 'png')">Download PNG</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+        <section id="coverage" class="mb-5">
+          <h2>Coverage</h2>
+          <div class="graph-container">
+            <div class="graph-wrapper">
+              <div id="coverage-graph">
+                  <!-- Coverage graph -->
+              </div>
+            </div>
+            <div class="btn-group" role="group" aria-label="Button cluster">
+              <button class="btn btn-light mt-3 border" onclick="downloadGraph('coverage-graph', 'svg')">Download SVG</button>
+              <button class="btn btn-light mt-3 border" onclick="downloadGraph('coverage-graph', 'png')">Download PNG</button>
+            </div>
+          </div>
+        </section>
+        <section id="wt-percentage" class="mb-5">
+          <h2>Percentage of WT</h2>
+          <table class="table table-striped">
+            <thead>
+              <tr>
+                <th>Sample</th>
+                <th>WT Count</th>
+                <th>Total Count</th>
+                <th>WT Percentage</th>
+                <th>Mutant Percentage</th>
+              </tr>
+            </thead>
+            <tbody id="wt-table-body">
+              <!-- Data will be inserted here by scripts.js -->
+            </tbody>
+          </table>
+          <section id="modifications" class="mb-5">
+            <h2>Modifications</h2>
+            <table id="modifications-table" class="table table-striped">
+              <thead>
+                <tr>
+                  <th>Position</th>
+                  <th>Coverage</th>
+                  <th>Sequence</th>
+                  <th>Type</th>
+                  <th>Percentage</th>
+                </tr>
+              </thead>
+              <tbody id="modifications-table-body">
+                <!-- Data will be inserted here by scripts.js -->
+              </tbody>
+            </table>
+
+            <div class="btn-group" role="group" aria-label="Button cluster">
+              <button id="aln_id_getter" class="btn btn-light mt-3 border">Generate alignment</button>
+              <button id="reset_selection" class="btn btn-light mt-3 border">Reset selection</button>
+            </div>
+
+          </section>
+          <section id="alignment" class="mb-5">
+            <h2>Alignment</h2>
+            <span><strong>Order by:</strong></span>
+            <div class="btn-group" role="group" aria-label="Button cluster">
+              <button id="sort-percentage" type="button" class="btn btn-primary border btn-fixed-width">Percentage</button>
+              <button id="sort-position" type="button" class="btn btn-light text-dark border btn-fixed-width">Position</button>
+              <button id="sort-type" type="button" class="btn btn-light text-dark border btn-fixed-width">Type</button>
+            </div>
+
+
+            <div id="alignment-graph-outer">
+              <div id="alignment-graph"></div>
+            </div>
+            <button id="download_alignement" class="btn btn-primary mt-3">Download Alignment</button>
+
+          </section>
+      </div>
+    </main>
+    <footer class="text-center p-3">
+      <p>2025 CRISPR Validation Report - RNomics Platform</p>
+    </footer>
+    <script src="https://code.jquery.com/jquery-3.5.1.min.js"></script>
+    <script src="https://cdn.datatables.net/1.10.21/js/jquery.dataTables.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.5.4/dist/umd/popper.min.js"></script>
+    <script type="text/javascript" src="https://cdn.datatables.net/select/1.3.3/js/dataTables.select.min.js"></script>
+    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+    <script src="https://d3js.org/d3.v6.min.js"></script>
+    <script>
+
+        // GENERAL DATA
+        {{wtData}}
+
+        {{modificationsData}}
+
+        {{sequenceData}}
+
+        // D3.js visualization constants
+        const NUCLEOTIDE_SPACING = 20;
+        const OFFSET_START = 10;
+        const ROW_HEIGHT = 32;
+        const START_Y = 40;
+        const INSERTION_OFFSET = 20;
+        const OFFSET_LABEL = 40;
+        const TEXT_SIZE = 26;
+        const INSERTION_TEXT_SIZE = 20;
+
+        let ORIGINAL_DATA = null;
+        let CURRENT_DATA = null
+
+
+        document.addEventListener("DOMContentLoaded", function() {
+
+          if (wtData) createPercentageTable();
+
+          let table = createMutationsTable();
+
+          // Add event listener to get the IDs of the selected rows
+          $('#aln_id_getter').on('click', function() {
+            var selectedRows = table.rows({ selected: true }).data();
+            var idList = [];
+
+            selectedRows.each(function(row, index) {
+              var uniqueIdentifier = row[0] + '-' + row[2] + '-' + row[3];
+              idList.push(uniqueIdentifier);
+            });
+
+            // Filter the ORIGINAL_DATA by the selected IDs
+            CURRENT_DATA = JSON.parse(JSON.stringify(ORIGINAL_DATA));
+            if (idList.length > 0) {
+              CURRENT_DATA = CURRENT_DATA.filter(d => {
+                const uniqueIdentifier = d.pos + '-' + d.original + '-' + d.type;
+                return idList.includes(uniqueIdentifier);
+              });
+            };
+            let insertionOffset = 0;
+            CURRENT_DATA.forEach((d, i) => {
+              if (d.type === 'Insertion') {
+                insertionOffset += 1;
+              }
+              const yPosition = START_Y + (i + 1) * ROW_HEIGHT + (INSERTION_OFFSET * insertionOffset * 0.6);
+              d.yPosition = yPosition;
+            });
+            updateD3Visualization();
+          });
+
+          ORIGINAL_DATA = preprocessData();
+          CURRENT_DATA = ORIGINAL_DATA;
+          createD3Visualization(ORIGINAL_DATA);
+
+          $('#download_alignement').on('click', function() {
+            downloadAlignment();
+          });
+
+
+          // Track the current sort order for each field
+          let sortOrder = {
+            percentage: 'asc',
+            pos: 'asc',
+            type: 'asc'
+          };
+
+          // Add the logic for the order of the alignement
+          // Event listeners for sorting buttons
+          $('#sort-percentage').on('click', function() {
+            sortData('percentage');
+            updateButtonStates($(this));
+          });
+
+          $('#sort-position').on('click', function() {
+            sortData('pos');
+            updateButtonStates($(this));
+          });
+
+          $('#sort-type').on('click', function() {
+            sortData('type');
+            updateButtonStates($(this));
+          });
+
+          function sortData(field) {
+            // Determine the sort order
+            const order = sortOrder[field] === 'asc' ? 'desc' : 'asc';
+            sortOrder[field] = order;
+
+            CURRENT_DATA.sort((a, b) => {
+              if (field === 'percentage') {
+                return order === 'asc' ? parseFloat(a.percentage) - parseFloat(b.percentage) : parseFloat(b.percentage) - parseFloat(a.percentage);
+              } else if (field === 'pos') {
+                return order === 'asc' ? a.pos - b.pos : b.pos - a.pos;
+              } else if (field === 'type') {
+                return order === 'asc' ? a.type.localeCompare(b.type) : b.type.localeCompare(a.type);
+              }
+            });
+
+            let insertionOffset = 0;
+            CURRENT_DATA.forEach((d, i) => {
+              if (d.type === 'Insertion') {
+                insertionOffset += 1;
+              }
+              const yPosition = START_Y + (i + 1) * ROW_HEIGHT + (INSERTION_OFFSET * insertionOffset * 0.6);
+              d.yPosition = yPosition;
+            });
+
+            updateD3Visualization(CURRENT_DATA);
+          }
+
+          function updateButtonStates(activeButton) {
+            $('.btn-group .btn').removeClass('btn-primary').addClass('btn-light text-dark');
+            activeButton.removeClass('btn-light text-dark').addClass('btn-primary');
+          }
+
+          const innerContainer = document.getElementById('alignment-graph');
+          const svg = innerContainer.querySelector('svg');
+          if (svg) {
+              innerContainer.style.width = svg.getBBox().width + 'px';
+          }
+
+          // Resize coverage graph to fit axes
+          const coverageSvg = document.querySelector('#coverage-graph svg');
+          if (coverageSvg) {
+            const axes = coverageSvg.querySelector('#axes_1');
+            if (axes) {
+              const bbox = axes.getBBox();
+              // Add small padding if needed (e.g., 10px on each side)
+              const padding = 10;
+              coverageSvg.setAttribute('viewBox',
+                `${bbox.x - padding} ${bbox.y - padding} ${bbox.width + padding * 2} ${bbox.height + padding * 2}`);
+              coverageSvg.removeAttribute('width');
+              coverageSvg.removeAttribute('height');
+            }
+          }
+
+        });
+
+
+        // ----------------------------------------------------------------
+        // Purpose: This script is used to populate the Percentage of WT
+        // table with the data from the JSON file.
+        // ----------------------------------------------------------------
+        function createPercentageTable(){
+          const wtTable = document.getElementById("wt-table-body");
+          const row = document.createElement("tr");
+
+          const sampleCell = document.createElement("td");
+          sampleCell.textContent = wtData.sample;
+          row.appendChild(sampleCell);
+
+          const wtCountCell = document.createElement("td");
+          wtCountCell.textContent = wtData.WT_count;
+          row.appendChild(wtCountCell);
+
+          const totalCountCell = document.createElement("td");
+          totalCountCell.textContent = wtData.Total_count;
+          row.appendChild(totalCountCell);
+
+          const wtPercentageCell = document.createElement("td");
+          wtPercentageCell.textContent = wtData.WT_percentage;
+          row.appendChild(wtPercentageCell);
+
+          const mutantPercentageCell = document.createElement("td");
+          mutantPercentageCell.textContent = wtData.Mutant_percentage;
+          row.appendChild(mutantPercentageCell);
+
+          wtTable.appendChild(row);
+        }
+
+
+        // ----------------------------------------------------------------
+        // Create the dataTable for the mutations table
+        // ----------------------------------------------------------------
+        function createMutationsTable(){
+          const modificationsTable = document.getElementById("modifications-table-body");
+
+          modificationsData.forEach(data => {
+            const insertions = data["Insertions_%_filtered"].split(',').filter(Boolean);
+            const deletions = data["Deletions_%_filtered"].split(',').filter(Boolean);
+
+            insertions.forEach(insertion => {
+              const [sequence, percentage] = insertion.split(':');
+              const row = document.createElement("tr");
+
+              row.innerHTML = `
+        <td>${data.pos}</td>
+        <td>${data.cov}</td>
+        <td>${sequence}</td>
+        <td>Insertion</td>
+        <td>${percentage}</td>
+        `;
+
+              modificationsTable.appendChild(row);
+            });
+
+            deletions.forEach(deletion => {
+              const [sequence, percentage] = deletion.split(':');
+              const row = document.createElement("tr");
+
+              row.innerHTML = `
+        <td>${data.pos}</td>
+        <td>${data.cov}</td>
+        <td>${sequence}</td>
+        <td>Deletion</td>
+        <td>${percentage}</td>
+        `;
+
+              modificationsTable.appendChild(row);
+            });
+          });
+
+          let table = $('#modifications-table').DataTable({
+            "select": true,
+            "order": [[ 4, "desc" ]],
+            "pageLength": 25,
+            "scrollX": true,          // Horizontal scroll keeps the table inside container-custom for long sequences
+            "autoWidth": false,       // don't let header & body auto-calc widths independently
+            "columnDefs": [           // fixed widths applied to BOTH header and body so they stay aligned
+              { width: '10%', targets: 0 },   // Position
+              { width: '10%', targets: 1 },   // Coverage
+              { width: '40%', targets: 2 },   // Sequence
+              { width: '15%', targets: 3 },   // Type
+              { width: '25%', targets: 4 },   // Percentage
+            ],
+          });
+          table.columns.adjust().draw();   // force a re-measure so the header and body cannot drift
+
+
+          // Add event listener to reset the selection
+          $('#reset_selection').on('click', function() {
+            table.rows().deselect();
+          });
+
+          return table;
+
+        }
+
+        // ----------------------------------------------------------------
+        // D3.js visualization
+        // ----------------------------------------------------------------
+        function createD3Visualization(){
+          const numInsertions = CURRENT_DATA.filter(d => d.type === 'Insertion').length;
+
+          const svgWidth = OFFSET_START + (REFERENCE_SEQUENCE.length + 1) * NUCLEOTIDE_SPACING + OFFSET_LABEL + 320;
+          const svgHeight = START_Y + (CURRENT_DATA.length + 1.5) * ROW_HEIGHT + (numInsertions * INSERTION_OFFSET * 0.6);
+
+          d3.select("#alignment-graph svg").remove();
+
+          const svg = d3.select("#alignment-graph").append("svg")
+          .attr("width", svgWidth)
+          .attr("height", svgHeight);
+
+          const colorMap = {
+            'T': '#377eb8',
+            'C': '#ff7f00',
+            'A': '#984ea3',
+            'G': '#4daf4a',
+            '-': 'black'
+          };
+
+          drawSequence(svg, colorMap, REFERENCE_SEQUENCE, START_Y);
+
+          svg.append("text")
+            .attr("x", OFFSET_START + REFERENCE_SEQUENCE.length * NUCLEOTIDE_SPACING + OFFSET_LABEL)
+            .attr("y", START_Y)
+            .attr("font-family", "Arial")
+            .attr("font-size", `${TEXT_SIZE}px`)
+            .attr("font-weight", "bold")
+            .text("Reference");
+
+          updateD3Visualization(CURRENT_DATA);
+
+        }
+
+        function updateD3Visualization() {
+          const svg = d3.select("#alignment-graph svg");
+
+          const colorMap = {
+            'T': '#377eb8',
+            'C': '#ff7f00',
+            'A': '#984ea3',
+            'G': '#4daf4a',
+            '-': 'black'
+          };
+
+          const numInsertions = CURRENT_DATA.filter(d => d.type === 'Insertion').length;
+          const svgHeight = START_Y + (CURRENT_DATA.length + 1.5) * ROW_HEIGHT + (numInsertions * INSERTION_OFFSET * 0.6);
+
+          svg.transition()
+            .duration(1000)
+            .attr("height", svgHeight);
+
+          const elements = svg.selectAll(".data-element")
+          .data(CURRENT_DATA, d => d.pos + '-' + d.original + '-' + d.type);
+
+          elements.exit()
+            .transition()
+            .duration(1000)
+            .style("opacity", 0)
+            .remove();
+
+          elements.transition()
+            .duration(1000)
+            .attr("transform", d => `translate(0, ${d.yPosition})`);
+
+          const newElements = elements.enter().append("g")
+          .attr("class", "data-element")
+          .attr("transform", d => `translate(0, ${d.yPosition})`)
+          .style("opacity", 0)
+          .transition()
+          .duration(1000)
+          .style("opacity", 1);
+
+          newElements.each(function(d) {
+            const g = d3.select(this);
+
+            g.append("text")
+              .attr("x", OFFSET_START + d.sequence.length * NUCLEOTIDE_SPACING + OFFSET_LABEL)
+              .attr("y", 0)
+              .attr("font-family", "Arial")
+              .attr("font-size", `${TEXT_SIZE}px`)
+              .attr("font-weight", "bold")
+              .text(d => d.type === 'Insertion' ? `${d.original.length}bp insertion (${d.percentage}%)` : `${d.original.length}bp deletion (${d.percentage}%)`);
+
+            drawSequence(g, colorMap, d.sequence, 0);
+
+            if (d.type === 'Insertion') {
+              const insertionPos = d.pos - GRNA_CUT_POS + NT_EXTEND;
+              const insertionX = OFFSET_START + (insertionPos + 0.5) * NUCLEOTIDE_SPACING;
+              g.append("text")
+                .attr("x", d.vizSequence.includes('...') ? insertionX + 7 : insertionX)
+                .attr("y", -INSERTION_OFFSET * 1.1)
+                .attr("font-family", "Arial")
+                .attr("font-size", `${INSERTION_TEXT_SIZE}px`)
+                .attr("font-weight", "bold")
+                .attr("text-anchor", "middle")
+                .attr("fill", 'black')
+                .text(d.vizSequence.toUpperCase());
+
+              g.append("line")
+                .attr("x1", insertionX)
+                .attr("y1", -INSERTION_OFFSET)
+                .attr("x2", insertionX)
+                .attr("y2", -5)
+                .attr("stroke", "black")
+                .attr("stroke-width", 1);
+            }
+          });
+        }
+
+        function drawSequence(svg, colorMap, sequence, yPosition) {
+          const textElements = svg.selectAll(".nucleotide")
+          .data(sequence.split(''), (d, i) => i);
+
+          textElements.exit().remove();
+
+          textElements.enter().append("text")
+            .attr("class", "nucleotide")
+            .attr("x", (d, i) => OFFSET_START + i * NUCLEOTIDE_SPACING)
+            .attr("y", yPosition)
+            .attr("fill", d => colorMap[d] || 'black')
+            .attr("font-family", "Arial")
+            .attr("font-size", `${TEXT_SIZE}px`)
+            .attr("font-weight", "bold")
+            .attr("text-anchor", "middle")
+            .text(d => d);
+
+          textElements
+            .attr("x", (d, i) => OFFSET_START + i * NUCLEOTIDE_SPACING)
+            .attr("y", yPosition)
+            .attr("fill", d => colorMap[d] || 'black')
+            .text(d => d);
+        }
+
+        function preprocessData(){
+          let alignmentData = [];
+          let maxInsertionLength = 20;
+          const halfLength = Math.floor(maxInsertionLength / 2);
+          let vizSequence = '';
+
+          modificationsData.forEach(data => {
+            const insertions = data["Insertions_%_filtered"].split(',').filter(Boolean);
+            const deletions = data["Deletions_%_filtered"].split(',').filter(Boolean);
+
+            deletions.forEach(deletion => {
+              const [sequence, percentage] = deletion.split(':');
+              const pos = data.pos - GRNA_CUT_POS + NT_EXTEND;
+              const alignedSequence = REFERENCE_SEQUENCE.slice(0, pos) + '-'.repeat(sequence.length) + REFERENCE_SEQUENCE.slice(pos + sequence.length);
+              alignmentData.push({
+                type: 'Deletion',
+                sequence: alignedSequence,
+                pos: data.pos,
+                original: sequence,
+                percentage: percentage,
+              });
+            });
+
+            insertions.forEach(insertion => {
+              const [sequence, percentage] = insertion.split(':');
+              if (sequence.length >= maxInsertionLength) {
+                vizSequence = sequence.slice(0, halfLength) + '...' + sequence.slice(-halfLength);
+                maxInsertionLength = sequence.length;
+              } else {
+                vizSequence = sequence;
+              }
+              const pos = data.pos - GRNA_CUT_POS + NT_EXTEND;
+              const alignedSequence = REFERENCE_SEQUENCE.slice(0, pos) + REFERENCE_SEQUENCE.slice(pos);
+              alignmentData.push({
+                type: 'Insertion',
+                sequence: alignedSequence,
+                vizSequence: vizSequence,
+                pos: data.pos,
+                original: sequence,
+                percentage: percentage,
+              });
+            });
+          });
+
+
+          alignmentData.sort((a, b) => {
+            return parseFloat(b.percentage) - parseFloat(a.percentage);
+          });
+
+          let insertionOffset = 0;
+          alignmentData.forEach((d, i) => {
+            if (d.type === 'Insertion') {
+              insertionOffset += 1;
+            }
+            const yPosition = START_Y + (i + 1) * ROW_HEIGHT + (INSERTION_OFFSET * insertionOffset * 0.6);
+            d.yPosition = yPosition;
+          });
+
+          return alignmentData;
+        }
+
+        // ----------------------------------------------------------------
+        // Download functions for graphs (SVG and PNG)
+        // ----------------------------------------------------------------
+        function downloadGraph(containerId, format) {
+          const container = document.getElementById(containerId);
+          const svgElement = container.querySelector('svg');
+
+          if (!svgElement) {
+            alert('No graph found to download');
+            return;
+          }
+
+          const svgClone = svgElement.cloneNode(true);
+          const svgData = new XMLSerializer().serializeToString(svgClone);
+
+          if (format === 'svg') {
+            const blob = new Blob([svgData], { type: 'image/svg+xml' });
+            const url = URL.createObjectURL(blob);
+            const link = document.createElement('a');
+            link.href = url;
+            link.download = `${containerId}_graph.svg`;
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+            URL.revokeObjectURL(url);
+          } else if (format === 'png') {
+            const canvas = document.createElement('canvas');
+            const ctx = canvas.getContext('2d');
+            const img = new Image();
+
+            const svgBlob = new Blob([svgData], { type: 'image/svg+xml;charset=utf-8' });
+            const url = URL.createObjectURL(svgBlob);
+
+            img.onload = function() {
+              canvas.width = img.width * 2;
+              canvas.height = img.height * 2;
+              ctx.fillStyle = 'white';
+              ctx.fillRect(0, 0, canvas.width, canvas.height);
+              ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+
+              canvas.toBlob(function(blob) {
+                const pngUrl = URL.createObjectURL(blob);
+                const link = document.createElement('a');
+                link.href = pngUrl;
+                link.download = `${containerId}_graph.png`;
+                document.body.appendChild(link);
+                link.click();
+                document.body.removeChild(link);
+                URL.revokeObjectURL(pngUrl);
+                URL.revokeObjectURL(url);
+              });
+            };
+
+            img.src = url;
+          }
+        }
+
+        // ----------------------------------------------------------------
+        // Download function for alignment
+        // ----------------------------------------------------------------
+        function downloadAlignment() {
+          const svg = document.querySelector('#alignment-graph svg');
+
+          if (!svg) {
+            alert('No alignment to download');
+            return;
+          }
+
+          const svgClone = svg.cloneNode(true);
+          const svgData = new XMLSerializer().serializeToString(svgClone);
+
+          const blob = new Blob([svgData], { type: 'image/svg+xml' });
+          const url = URL.createObjectURL(blob);
+          const link = document.createElement('a');
+          link.href = url;
+
+          const sampleName = document.getElementById('sample-name-to-add').textContent.trim() || 'alignment';
+          link.download = `${sampleName}_alignment.svg`;
+
+          document.body.appendChild(link);
+          link.click();
+          document.body.removeChild(link);
+          URL.revokeObjectURL(url);
+        }
+
+    </script>
+  </body>
+</html>

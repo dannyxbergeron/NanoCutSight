@@ -1,0 +1,14 @@
+## File containing the barcode, filenames and ref information
+units: '../config/units.tsv'
+comparisons: '../config/comparisons.tsv'
+
+## Parameters for filtering and trimming
+min_length: 200 # Minimum dna fragment to keep
+max_length_offset: 1.20 # Total length / this num = max_length to keep
+trim_length: 20 # Trim this number of bases each side of the reads
+min_quality: 13
+
+## Parameters for mutation analysis
+coverage_threshold: 100 # At least 100X coverage to call a mutation
+CRISPR_pos_offset: 10 # Offset from the CRISPR position to call a mutation
+percent_threshold: 1 # At least 1% of the reads must have the mutation to call it

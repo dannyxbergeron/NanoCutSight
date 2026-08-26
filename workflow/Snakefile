@@ -1,0 +1,12 @@
+include: "rules/common.smk"
+include: "rules/preprocess.smk"
+include: "rules/stats.smk"
+include: "rules/alignement.smk"
+include: "rules/modifications.smk"
+include: "rules/report.smk"
+
+
+
+rule all:
+    input:
+        get_final_output()

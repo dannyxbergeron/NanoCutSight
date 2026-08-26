@@ -1,0 +1,23 @@
+cff-version: 1.2.0
+message: "If you use this pipeline, please cite it as below."
+title: "nanopore_crispr_validation: a Snakemake pipeline for validating CRISPR editing with Oxford Nanopore long reads"
+type: software
+authors:
+  - given-names: "Danny"
+    family-names: "Bergeron"
+    email: "danny.bergeron@usherbrooke.ca"
+    affiliation: "RNomics platform, Université de Sherbrooke"
+version: "2026.07.0"
+date-released: "2026-07-08"
+license: GPL-3.0-or-later
+repository: "https://bitbucket.org/danxbergeron/nanopore_crispr_validation"
+url: "https://bitbucket.org/danxbergeron/nanopore_crispr_validation"
+keywords:
+  - CRISPR
+  - nanopore
+  - Oxford Nanopore
+  - long-read sequencing
+  - CRISPR validation
+  - editing efficiency
+  - Snakemake
+  - bioinformatics workflow
